@@ -1,0 +1,5 @@
+// Format version, enabled channels, timeout cycles, read-only feature mask.
+00000001
+00000004
+000003E8
+00000001

@@ -1,0 +1,5 @@
+// Four 32-bit words, loaded into mem[0] through mem[3].
+00000001 // Configuration format version: 1
+00000004 // Enabled channels: 4
+000003E8 // Timeout: 1000 clock cycles
+00000003 // Feature enable mask: bits 0 and 1

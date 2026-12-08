@@ -1,0 +1,35 @@
+[*] Read-only demo: 20 HEX words; expected_data and rd_data are hexadecimal
+[timestart] 0
+@28
+tb_nand_read20.clk
+tb_nand_read20.rst_n
+tb_nand_read20.init_start
+tb_nand_read20.init_busy
+tb_nand_read20.init_done
+tb_nand_read20.init_error
+tb_nand_read20.device_ready
+@22
+tb_nand_read20.read_index[31:0]
+@28
+tb_nand_read20.rd_valid
+tb_nand_read20.rd_ready
+@22
+tb_nand_read20.rd_addr[31:0]
+tb_nand_read20.expected_data[31:0]
+tb_nand_read20.rd_data[31:0]
+@28
+tb_nand_read20.rd_rsp_valid
+tb_nand_read20.rd_rsp_ready
+@22
+tb_nand_read20.rd_error[2:0]
+@28
+tb_nand_read20.wr_valid
+tb_nand_read20.wr_rsp_valid
+tb_nand_read20.dut.nand_cmd_valid
+tb_nand_read20.dut.nand_cmd_ready
+tb_nand_read20.dut.nand_cmd_write
+@22
+tb_nand_read20.dut.nand_cmd_word_addr[31:0]
+tb_nand_read20.dut.nand_rsp_rdata[31:0]
+@28
+tb_nand_read20.dut.nand_rsp_valid

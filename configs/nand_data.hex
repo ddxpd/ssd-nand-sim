@@ -1,0 +1,5 @@
+// NAND data words at host byte addresses 0, 4, 8 and 12.
+12345678
+89ABCDEF
+00000000
+FFFFFFFF

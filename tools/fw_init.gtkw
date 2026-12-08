@@ -1,0 +1,20 @@
+[*] AHB initialization with five wait cycles
+[timestart] 0
+@28
+tb_fw_ahb_init.clk
+tb_fw_ahb_init.rst_n
+tb_fw_ahb_init.init_start
+tb_fw_ahb_init.init_busy
+tb_fw_ahb_init.init_done
+tb_fw_ahb_init.init_error
+@22
+tb_fw_ahb_init.HADDR[31:0]
+@28
+tb_fw_ahb_init.HTRANS[1:0]
+tb_fw_ahb_init.HWRITE
+@22
+tb_fw_ahb_init.HWDATA[31:0]
+tb_fw_ahb_init.HRDATA[31:0]
+@28
+tb_fw_ahb_init.HREADY
+tb_fw_ahb_init.HRESP

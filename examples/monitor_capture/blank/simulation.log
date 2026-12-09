@@ -1,0 +1,3 @@
+VCD info: dumpfile build/capture/20261209_013647_633139/blank/capture.vcd opened for output.
+PASS capture: preload=0 host_writes=20 media_writes=20 reads=41
+tests/tb_ssd_capture.sv:92: $finish called at 7031000 (1ps)

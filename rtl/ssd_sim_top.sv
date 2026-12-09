@@ -8,7 +8,10 @@ module ssd_sim_top #(
     parameter integer WORDS_PER_CHANNEL = 256,
     parameter integer NAND_READ_LATENCY = 2,
     parameter integer NAND_WRITE_LATENCY = 5,
-    parameter NAND_INIT_FILE = ""
+    parameter NAND_INIT_FILE = "",
+    parameter bit TRACE_ENABLE = 0,
+    parameter TRACE_FILE = "ssd_capture.trace",
+    parameter TRACE_MODEL_ID = "unversioned"
 ) (
     input logic clk, rst_n,
     input logic init_start,
@@ -40,6 +43,27 @@ module ssd_sim_top #(
     logic nand_cmd_valid, nand_cmd_ready, nand_cmd_write, nand_abort;
     logic [31:0] nand_cmd_word_addr, nand_cmd_wdata, nand_rsp_rdata;
     logic nand_rsp_valid, nand_rsp_ready, nand_rsp_error;
+
+    // synthesis translate_off
+    generate if (TRACE_ENABLE) begin : g_trace
+        ssd_trace_monitor #(
+            .TRACE_FILE(TRACE_FILE), .MODEL_ID(TRACE_MODEL_ID),
+            .MAX_CHANNELS(MAX_CHANNELS), .WORDS_PER_CHANNEL(WORDS_PER_CHANNEL),
+            .READ_LATENCY(NAND_READ_LATENCY), .WRITE_LATENCY(NAND_WRITE_LATENCY),
+            .BASE_ADDR(REG_BASE_ADDR), .PRELOADED(NAND_INIT_FILE != "")
+        ) u_monitor (
+            .clk(clk),
+            .stimulus({clk, rst_n, init_start, wr_valid, wr_addr, wr_data,
+                       wr_rsp_ready, rd_valid, rd_addr, rd_rsp_ready}),
+            .observed({init_ready, init_busy, init_done, init_error,
+                       init_error_code, init_error_addr, device_ready, io_busy,
+                       cfg_channel_count, cfg_timeout_cycles, cfg_feature_mask,
+                       wr_ready, wr_rsp_valid, wr_error, rd_ready, rd_rsp_valid,
+                       rd_data, rd_error}),
+            .config_words(u_fw.u_rom.mem), .nand_words(u_nand.storage)
+        );
+    end endgenerate
+    // synthesis translate_on
 
     initial begin
         if (MAX_CHANNELS < 1 || WORDS_PER_CHANNEL < 1 ||

@@ -1,0 +1,258 @@
+[compile master]
+
+[master protocol and read/write regression]
+VCD info: dumpfile build/sim/master_protocol_and_read_write_regression.vcd opened for output.
+PASS tb_ahb_lite_master: read/write, waits, errors, alignment, backpressure, reset
+tests/tb_ahb_lite_master.sv:170: $finish called at 6660000 (1ps)
+
+[compile fw]
+
+[initialization with 0 waits and restart]
+VCD info: dumpfile build/sim/initialization_with_0_waits_and_restart.vcd opened for output.
+PASS tb_fw_ahb_init: wait=0 expected_error=0 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 720000 (1ps)
+
+[initialization with 1 waits and restart]
+VCD info: dumpfile build/sim/initialization_with_1_waits_and_restart.vcd opened for output.
+PASS tb_fw_ahb_init: wait=1 expected_error=0 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 780000 (1ps)
+
+[initialization with 5 waits and restart]
+VCD info: dumpfile build/sim/initialization_with_5_waits_and_restart.vcd opened for output.
+PASS tb_fw_ahb_init: wait=5 expected_error=0 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 1020000 (1ps)
+
+[initialization with 17 waits and restart]
+VCD info: dumpfile build/sim/initialization_with_17_waits_and_restart.vcd opened for output.
+PASS tb_fw_ahb_init: wait=17 expected_error=0 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 1740000 (1ps)
+
+[held start does not repeat initialization]
+VCD info: dumpfile build/sim/held_start_does_not_repeat_initialization.vcd opened for output.
+PASS tb_fw_ahb_init: wait=3 expected_error=0 error_index=-1 hold_start=1
+tests/tb_fw_ahb_init.sv:146: $finish called at 900000 (1ps)
+
+[AHB error at write 0, stop and recover]
+VCD info: dumpfile build/sim/AHB_error_at_write_0_stop_and_recover.vcd opened for output.
+PASS tb_fw_ahb_init: wait=2 expected_error=3 error_index=0 hold_start=1
+tests/tb_fw_ahb_init.sv:146: $finish called at 730000 (1ps)
+
+[AHB error at write 1, stop and recover]
+VCD info: dumpfile build/sim/AHB_error_at_write_1_stop_and_recover.vcd opened for output.
+PASS tb_fw_ahb_init: wait=2 expected_error=3 error_index=1 hold_start=1
+tests/tb_fw_ahb_init.sv:146: $finish called at 790000 (1ps)
+
+[AHB error at write 2, stop and recover]
+VCD info: dumpfile build/sim/AHB_error_at_write_2_stop_and_recover.vcd opened for output.
+PASS tb_fw_ahb_init: wait=2 expected_error=3 error_index=2 hold_start=1
+tests/tb_fw_ahb_init.sv:146: $finish called at 850000 (1ps)
+
+[compile bad_version]
+
+[reject bad_version before bus writes]
+VCD info: dumpfile build/sim/reject_bad_version_before_bus_writes.vcd opened for output.
+PASS tb_fw_ahb_init: wait=0 expected_error=1 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 340000 (1ps)
+
+[compile zero_channels]
+
+[reject zero_channels before bus writes]
+VCD info: dumpfile build/sim/reject_zero_channels_before_bus_writes.vcd opened for output.
+PASS tb_fw_ahb_init: wait=0 expected_error=1 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 340000 (1ps)
+
+[compile too_many_channels]
+
+[reject too_many_channels before bus writes]
+VCD info: dumpfile build/sim/reject_too_many_channels_before_bus_writes.vcd opened for output.
+PASS tb_fw_ahb_init: wait=0 expected_error=1 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 340000 (1ps)
+
+[compile unsupported_feature]
+
+[reject unsupported_feature before bus writes]
+VCD info: dumpfile build/sim/reject_unsupported_feature_before_bus_writes.vcd opened for output.
+PASS tb_fw_ahb_init: wait=0 expected_error=1 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 340000 (1ps)
+
+[compile unknown_timeout]
+
+[reject unknown_timeout before bus writes]
+VCD info: dumpfile build/sim/reject_unknown_timeout_before_bus_writes.vcd opened for output.
+PASS tb_fw_ahb_init: wait=0 expected_error=1 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 340000 (1ps)
+
+[compile short_file]
+
+[reject short_file before bus writes]
+WARNING: rtl/config_rom.sv:17: $readmemh(build/sim/short_file.hex): Not enough words in the file for the requested range [0:3].
+VCD info: dumpfile build/sim/reject_short_file_before_bus_writes.vcd opened for output.
+PASS tb_fw_ahb_init: wait=0 expected_error=1 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 340000 (1ps)
+
+[compile unaligned_map]
+
+[reject unaligned register map before bus writes]
+VCD info: dumpfile build/sim/reject_unaligned_register_map_before_bus_writes.vcd opened for output.
+PASS tb_fw_ahb_init: wait=0 expected_error=2 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 340000 (1ps)
+
+[compile remapped]
+
+[alternate HEX and non-contiguous register addresses]
+VCD info: dumpfile build/sim/alternate_HEX_and_non-contiguous_register_addresses.vcd opened for output.
+PASS tb_fw_ahb_init: wait=4 expected_error=0 error_index=-1 hold_start=0
+tests/tb_fw_ahb_init.sv:146: $finish called at 960000 (1ps)
+
+[compile ssd_regs]
+
+[SSD actual AHB registers and error responses]
+VCD info: dumpfile build/sim/SSD_actual_AHB_registers_and_error_responses.vcd opened for output.
+PASS tb_ssd_config_regs: real registers, reads, pipeline, validation and two-cycle ERROR
+tests/tb_ssd_config_regs.sv:111: $finish called at 790000 (1ps)
+
+[compile ssd]
+
+[SSD full initialization write read reset and arbitration]
+VCD info: dumpfile build/sim/SSD_full_initialization_write_read_reset_and_arbitration.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=1000 features=3 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 5670000 (1ps)
+
+[SSD held init_start across host IO]
+VCD info: dumpfile build/sim/SSD_held_init_start_across_host_IO.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=1000 features=3 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 5670000 (1ps)
+
+[compile ssd_read_only]
+
+[SSD read_only]
+VCD info: dumpfile build/sim/SSD_read_only.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=1000 features=1 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 1900000 (1ps)
+
+[compile ssd_write_only]
+
+[SSD write_only]
+VCD info: dumpfile build/sim/SSD_write_only.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=1000 features=2 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 2060000 (1ps)
+
+[compile ssd_disabled]
+
+[SSD disabled]
+VCD info: dumpfile build/sim/SSD_disabled.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=1000 features=0 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 1540000 (1ps)
+
+[compile ssd_timeout_abort]
+
+[SSD timeout_abort]
+VCD info: dumpfile build/sim/SSD_timeout_abort.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=1 features=3 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 2000000 (1ps)
+
+[compile ssd_read_success_write_timeout]
+
+[SSD read_success_write_timeout]
+VCD info: dumpfile build/sim/SSD_read_success_write_timeout.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=3 features=3 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 2240000 (1ps)
+
+[compile ssd_write_deadline_abort]
+
+[SSD write_deadline_abort]
+VCD info: dumpfile build/sim/SSD_write_deadline_abort.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=5 features=3 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 2360000 (1ps)
+
+[compile ssd_write_deadline_success]
+
+[SSD write_deadline_success]
+VCD info: dumpfile build/sim/SSD_write_deadline_success.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=6 features=3 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 5670000 (1ps)
+
+[compile ssd_timeout_disabled]
+
+[SSD timeout_disabled]
+VCD info: dumpfile build/sim/SSD_timeout_disabled.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=0 features=3 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 5670000 (1ps)
+
+[compile ssd_one_channel]
+
+[SSD one_channel]
+VCD info: dumpfile build/sim/SSD_one_channel.vcd opened for output.
+PASS tb_ssd_sim_top: channels=1 timeout=1000 features=3 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 5670000 (1ps)
+
+[compile ssd_all_channels]
+
+[SSD all_channels]
+VCD info: dumpfile build/sim/SSD_all_channels.vcd opened for output.
+PASS tb_ssd_sim_top: channels=8 timeout=1000 features=3 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 5670000 (1ps)
+
+[compile ssd_invalid]
+
+[SSD invalid ROM blocks host IO]
+VCD info: dumpfile build/sim/SSD_invalid_ROM_blocks_host_IO.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=1000 features=3 init_error=1
+tests/tb_ssd_sim_top.sv:266: $finish called at 180000 (1ps)
+
+[compile ssd_relocated]
+
+[SSD relocated AHB registers and custom NAND latency]
+VCD info: dumpfile build/sim/SSD_relocated_AHB_registers_and_custom_NAND_latency.vcd opened for output.
+PASS tb_ssd_sim_top: channels=4 timeout=1000 features=3 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 5110000 (1ps)
+
+[compile nand_preload]
+
+[NAND preload read-only without host writes]
+WARNING: rtl/nand_storage_model.sv:44: $readmemh(configs/nand_data.hex): Not enough words in the file for the requested range [0:2047].
+VCD info: dumpfile build/sim/NAND_preload_read-only_without_host_writes.vcd opened for output.
+PASS tb_nand_preload: direct reads, partial image, write enable and reset retention
+tests/tb_nand_preload.sv:105: $finish called at 1890000 (1ps)
+
+[compile nand_preload_writable]
+
+[NAND preload overwritten data survives reset]
+WARNING: rtl/nand_storage_model.sv:44: $readmemh(configs/nand_data.hex): Not enough words in the file for the requested range [0:2047].
+VCD info: dumpfile build/sim/NAND_preload_overwritten_data_survives_reset.vcd opened for output.
+PASS tb_nand_preload: direct reads, partial image, write enable and reset retention
+tests/tb_nand_preload.sv:105: $finish called at 1960000 (1ps)
+
+[compile nand_preload_missing]
+
+[NAND missing preload file stops simulation]
+FATAL: rtl/nand_storage_model.sv:40: NAND_INIT_FILE cannot be opened: build/sim/missing_0cc394231f284bd79d279e091bba2753.hex
+       Time: 0  Scope: tb_nand_preload.dut.u_nand
+
+[compile nand_read20]
+
+[NAND_read_only_20]
+WARNING: rtl/nand_storage_model.sv:44: $readmemh(configs/nand_read20.hex): Not enough words in the file for the requested range [0:2047].
+VCD info: dumpfile build/sim/NAND_read_only_20.vcd opened for output.
+READ 00 addr=00000000 data=12345678 expected=12345678
+READ 01 addr=00000004 data=89abcdef expected=89abcdef
+READ 02 addr=00000008 data=00000000 expected=00000000
+READ 03 addr=0000000c data=ffffffff expected=ffffffff
+READ 04 addr=00000010 data=13579bdf expected=13579bdf
+READ 05 addr=00000014 data=2468ace0 expected=2468ace0
+READ 06 addr=00000018 data=a5a55a5a expected=a5a55a5a
+READ 07 addr=0000001c data=5a5aa5a5 expected=5a5aa5a5
+READ 08 addr=00000020 data=deadbeef expected=deadbeef
+READ 09 addr=00000024 data=cafebabe expected=cafebabe
+READ 10 addr=00000028 data=11223344 expected=11223344
+READ 11 addr=0000002c data=55667788 expected=55667788
+READ 12 addr=00000030 data=99aabbcc expected=99aabbcc
+READ 13 addr=00000034 data=ddeeff00 expected=ddeeff00
+READ 14 addr=00000038 data=01020304 expected=01020304
+READ 15 addr=0000003c data=10203040 expected=10203040
+READ 16 addr=00000040 data=80000001 expected=80000001
+READ 17 addr=00000044 data=7ffffffe expected=7ffffffe
+READ 18 addr=00000048 data=55aa55aa expected=55aa55aa
+READ 19 addr=0000004c data=aa55aa55 expected=aa55aa55
+PASS tb_nand_read20: 20 HEX words matched, zero host/media writes
+tests/tb_nand_read20.sv:92: $finish called at 1710000 (1ps)

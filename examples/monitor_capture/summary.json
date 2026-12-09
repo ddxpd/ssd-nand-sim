@@ -1,0 +1,33 @@
+﻿{
+    "source_sha256":  "1456eeb4544262227d2118aee8dbcce06c528288fcb707a1536a5b79934fc8fd",
+    "scenarios":  {
+                      "blank":  {
+                                    "cycles":  703,
+                                    "archive":  "blank/package.zip",
+                                    "wave":  "blank/capture.vcd",
+                                    "replay":  "PASS",
+                                    "negative_checks":  [
+                                                            "truncated capture rejected",
+                                                            "checksum mismatch rejected",
+                                                            "output mismatch detected"
+                                                        ]
+                                },
+                      "preloaded":  {
+                                        "cycles":  263,
+                                        "archive":  "preloaded/package.zip",
+                                        "wave":  "preloaded/capture.vcd",
+                                        "replay":  "PASS",
+                                        "negative_checks":  [
+                                                                "truncated capture rejected",
+                                                                "checksum mismatch rejected",
+                                                                "output mismatch detected"
+                                                            ]
+                                    }
+                  },
+    "monitor_off":  "PASS: no trace; all interface VCD signals identical",
+    "stress":  [
+                   "arbitration",
+                   "held_init",
+                   "timeout"
+               ]
+}

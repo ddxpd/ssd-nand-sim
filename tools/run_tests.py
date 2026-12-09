@@ -22,6 +22,7 @@ RTL = [
     "rtl/ssd_config_regs.sv",
     "rtl/ssd_controller.sv",
     "rtl/nand_storage_model.sv",
+    "rtl/ssd_trace_monitor.sv",
     "rtl/ssd_sim_top.sv",
 ]
 

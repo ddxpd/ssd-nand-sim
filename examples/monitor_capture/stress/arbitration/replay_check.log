@@ -1,0 +1,3 @@
+VCD info: dumpfile replay.vcd opened for output.
+PASS replay: 567 sampled cycles, 566 compared after first reset (including X/Z)
+tests/tb_ssd_replay.sv:64: $finish called at 5670001 (1ps)

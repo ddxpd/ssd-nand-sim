@@ -4,6 +4,9 @@ module tb_ssd_sim_top;
     parameter integer READ_LATENCY = 2;
     parameter integer WRITE_LATENCY = 5;
     parameter logic [31:0] BASE_ADDR = 32'h4000_0000;
+    parameter bit TRACE_ENABLE = 0;
+    parameter TRACE_FILE = "ssd_capture.trace";
+    parameter TRACE_MODEL_ID = "unversioned";
     logic clk = 0;
     always #5 clk = ~clk;
     logic rst_n = 0, init_start = 0;
@@ -26,7 +29,8 @@ module tb_ssd_sim_top;
 
     ssd_sim_top #(
         .INIT_FILE(INIT_FILE), .REG_BASE_ADDR(BASE_ADDR),
-        .NAND_READ_LATENCY(READ_LATENCY), .NAND_WRITE_LATENCY(WRITE_LATENCY)
+        .NAND_READ_LATENCY(READ_LATENCY), .NAND_WRITE_LATENCY(WRITE_LATENCY),
+        .TRACE_ENABLE(TRACE_ENABLE), .TRACE_FILE(TRACE_FILE), .TRACE_MODEL_ID(TRACE_MODEL_ID)
     ) dut (.*);
 
     initial if ($value$plusargs("vcd=%s", vcd_file)) begin

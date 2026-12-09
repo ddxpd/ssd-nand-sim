@@ -1,0 +1,4 @@
+WARNING: rtl/nand_storage_model.sv:44: $readmemh(configs/nand_read20.hex): Not enough words in the file for the requested range [0:2047].
+VCD info: dumpfile build/capture/20261209_013647_633139/preloaded/capture.vcd opened for output.
+PASS capture: preload=1 host_writes=0 media_writes=0 reads=21
+tests/tb_ssd_capture.sv:92: $finish called at 2631000 (1ps)

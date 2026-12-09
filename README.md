@@ -72,3 +72,11 @@ wsl -d Ubuntu -- gtkwave -r tools/gtkwaverc -f build/sim/initialization_with_5_w
 将顶层参数 `NAND_INIT_FILE` 设为 `"configs/nand_data.hex"`，并将 `INIT_FILE` 设为 `"configs/customer_readonly.hex"`。仿真启动时直接预置媒体数据，客户等待 `init_done` 后即可读回，不需要先发写请求。普通复位和 FW 重新初始化不会重新加载数据。
 
 示例、时序与波形命令见 [NAND 预置说明](docs/nand_preload.md)。加入预置和 20 字纯读场景后共 36 项回归；`NAND_INIT_FILE` 默认空字符串，保留原有全 1 初值行为。
+
+## 激励监视与复现包
+
+顶层新增默认关闭的 `TRACE_ENABLE`、`TRACE_FILE` 和 `TRACE_MODEL_ID` 参数。开启后记录外部激励、初始 HEX 内容和逐拍输出；导出工具生成包含模型源码、初始镜像、激励和独立回放入口的 ZIP，无需客户 RTL。
+
+详见 [监视与复现说明](docs/monitor_replay.md)。运行 `wsl -d Ubuntu -- python3 tools/run_capture_demo.py` 自动验证空白 NAND 与 HEX 预置两种模式并生成复现包；运行 `python tools/render_capture_waves.py` 从真实 VCD 导出波形图片。
+
+已经生成的两种模式复现包、原始 VCD、6 张波形图片及验证日志，可直接在 [监视器仿真结果](examples/monitor_capture/README.md) 查看和下载。

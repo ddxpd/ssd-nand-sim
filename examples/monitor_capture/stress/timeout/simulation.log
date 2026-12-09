@@ -1,0 +1,2 @@
+PASS tb_ssd_sim_top: channels=4 timeout=1 features=3 init_error=0
+tests/tb_ssd_sim_top.sv:266: $finish called at 2000000 (1ps)
